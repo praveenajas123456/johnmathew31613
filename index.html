@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Idiot</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: url("background.jpg") no-repeat center center/cover;
+}
+
+/* Dark overlay */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Floating hearts */
+.hearts span {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  width: 320px;
+  z-index: 2;
+}
+
+h1 {
+  color: #e91e63;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #e91e63;
+  color: white;
+}
+
+#yes:hover {
+  background: #c2185b;
+  transform: scale(1.1);
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="hearts">
+  <span style="left:10%; animation-duration:6s;">💖</span>
+  <span style="left:25%; animation-duration:8s;">💕</span>
+  <span style="left:40%; animation-duration:7s;">💘</span>
+  <span style="left:60%; animation-duration:9s;">💗</span>
+  <span style="left:75%; animation-duration:6s;">💞</span>
+  <span style="left:90%; animation-duration:8s;">💖</span>
+</div>
+
+<div class="card">
+  <h1>John mathew 💖</h1>
+  <p>Just something small I wanted to share 🤍</p>
+
+  <button id="yes" onclick="yesClicked()">YES</button>
+  <button id="no" onmouseover="moveNo()">NO</button>
+</div>
+
+<script>
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function yesClicked() {
+  window.location.href = "love.html";
+}
+</script>
+
+</body>
+</html>

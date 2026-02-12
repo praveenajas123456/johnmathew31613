@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💕</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+#message {
+  font-size: 24px;
+  width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="message"></div>
+
+<script>
+const sentences = [
+  "I don’t ever want to lose you from my life 🤍",
+  "Feelings ellam force panna mudiyadhu nu therium 🙂",
+  " Unakku en mela endha feelum varala naalum I am ok with that 🤍",
+  "Aana one thing I really want you to know ",
+  " enakku unna romba pudikum 💖",
+  "Unakku eppaiyachum iva right nu thoninaa",
+  "I’d feel really lucky ✨",
+  "Illatti adhu nadakkaama ponaalum I’ll always be here as your best friend ",
+  "This is not a proposal just a feeling",
+  "ur always my idiot❤️😉"
+];
+
+let index = 0;
+let charIndex = 0;
+const messageDiv = document.getElementById("message");
+
+function typeEffect() {
+  if (index < sentences.length) {
+    if (charIndex < sentences[index].length) {
+      messageDiv.innerHTML += sentences[index].charAt(charIndex);
+      charIndex++;
+      setTimeout(typeEffect, 50);
+    } else {
+      setTimeout(() => {
+        messageDiv.innerHTML = "";
+        charIndex = 0;
+        index++;
+        typeEffect();
+      }, 1500);
+    }
+  }
+}
+
+typeEffect();
+
+/* Floating Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
